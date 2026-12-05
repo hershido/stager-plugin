@@ -19,6 +19,7 @@ If the Stager tools are missing or ask for sign-in, tell the person to run `/mcp
 1. Ask nothing. Fill every gap from the defaults below.
 2. Call `create_stage`, without showing the JSON in the chat. If it refuses the stage, fix what it names and call it again. If it reports overlaps or warnings that matter, fix them with one `update_stage`.
 3. Reply briefly: the editor link and the printable link from the tool result, one line on the layout, then "Assumed:" with at most 5 bullets naming only the defaults you used (e.g. "a wedge for everyone, no in-ears"), and ask what to change.
+4. For each change they ask for: `get_stage`, apply it (move each input channel's position along with its source), one `update_stage`, and a one-line reply about what changed on the stage. End every such reply with `Editor: <editor link> · Rider: <printable link>`; if they ask for the link, give both in full again, never "see above".
 
 ## Defaults
 

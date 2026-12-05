@@ -22,7 +22,8 @@ If the Stager tools are missing or ask for sign-in, tell the person to run `/mcp
 - Keep labels short and plain; put any explanation in the option's description.
 - If they type "just make it" (or similar) anywhere, fill everything still open from the defaults and go to the check (step 9).
 - If the AskUserQuestion tool isn't available, ask the same questions as numbered text instead, 2-4 per message, each with a suggested answer in [brackets], so "ok" accepts them all.
-- Between cards, write at most one or two short lines. No long recaps until the check.
+- Between cards, write at most one or two short lines saying what changed on the stage ("Moved the keys to the back row"). Don't narrate your own process or fixes ("adjusted the auto-fill", "moved a wedge off the kit") unless the person would notice the result.
+- **Keep the links at hand.** Once the stage exists, end every reply that changed it with this line, using the real links: `Editor: <editor link> · Rider: <printable link>`. If the person asks for the link, give both in full again; never answer "see above".
 
 ## Steps
 
@@ -49,21 +50,37 @@ Skip this card when `$ARGUMENTS` already says. Then:
 4. **Extras**: Playback or laptop / Click and in-ear cues / Guest performers / None
 
 ### 4. Follow-ups (only what's needed)
-How many of an instrument when it could be more than one ("How many guitarists?"), each player's picture (Female / Male), whether the lead singer also plays something, and who sings backing. Split across two cards if more than 4 questions are open.
+One player can cover several instruments (a singer who plays electric and acoustic), so don't count people from the instruments. Ask:
+1. **Doubling**: "Does anyone play more than one instrument?" No / Yes (typing says who plays what).
+2. How many of an instrument when it could be more than one ("How many guitarists?").
+3. Whether the lead singer also plays something, and who sings backing.
+4. Each player's picture (Female / Male).
+Split across two cards if more than 4 questions are open.
+
+### Lineup check
+Before building anything, write the lineup as one line per person: their name or role, what they play, and whether they sing. Start with the head count ("5 people:"). Card: "Is this the band?" with Looks right / Change something. Fix it until it's right; the draft must not start from a wrong head count.
 
 ### Create the draft
-Now build the stage from what you know plus the defaults, call `create_stage` with its final name ("<Band or act> – <Venue>", or a short description), and reply in two lines: the editor link, and "Open it; it updates as we go." Don't show the JSON.
+Now build the stage from the confirmed lineup plus the defaults, and call `create_stage` with its final name ("<Band or act> – <Venue>", or a short description). Reply with the links on their own lines, so they're easy to find later:
+
+Editor: <editor link>
+Rider: <printable link>
+Open the editor; it updates as we go.
+
+Don't show the JSON.
 
 From here on, after each card: call `get_stage` first (the person may have moved things in the editor), apply the answers to that JSON, and save it with one `update_stage`. If a tool refuses the stage, fix what it names and try again. If it reports overlaps or warnings that matter, fix them in the same update.
 
+Whenever people or gear move, also update the position of **every** input channel to where its source now stands (for example kick, snare and overheads all follow the drums to the back right), not only the channels you were asked about.
+
 ### 5. Placement
-1. **Layout**: Standard (drums back center, singer front center) / Singer off-center / Semicircle / I'll describe it
+1. **Layout**: 2-3 options built from this lineup, each saying who stands where, for example "Back: keys, drums · Front: guitarist, singer, bassist" or "Back: drums · Front: keys, guitarist, singer, bassist". Put the current layout first, marked "(current)". Typing describes another.
 2. **Drum riser** (only with drums): Standard / Large / No riser
 3. **Other risers** (pick several): Keys / Backing vocals / Percussion / None
 4. **Front of stage** (pick several): Clear / Pedalboards / Teleprompter / Other gear
 
 ### 6. Monitoring
-1. **Monitors**: Wedges for everyone / In-ears for everyone / A mix of both / The band brings its own system
+1. **Monitors**: Wedges for everyone / In-ears for everyone / A mix of both / Not sure what the venue has. For "not sure", plan a wedge per performer and add a rider note asking the venue to confirm how many wedges and mixes it has. (Typing covers "the band brings its own system".)
 2. **Who's on in-ears** (pick several; only for "a mix"): the players, up to 4 per question
 3. **Fills**: Drum fill / Side fills / Both / Neither
 4. **Monitor mixes in the output list**: Yes / No
@@ -79,10 +96,10 @@ Card: "Add any of these to the rider?" (pick several): Contacts / Backline the v
 Then short follow-up cards for what they picked. Contacts need typing: ask for name, role, phone and email per person in one question each, with "No more contacts" as an option.
 
 ### 9. Check
-Show the input list as a table (channel, source, mic or DI, stand, position) and, in one line each, the monitoring and anything you assumed. Card: Looks right / Change something / Add channels. Apply changes with `get_stage` + `update_stage` and show the table again until it's right.
+Call `get_stage` and build the table from it, so it matches what's saved. Show the input list as a table (channel, source, mic or DI, stand, position) and, in one line each, the monitoring and anything you assumed, then the links line. Card: Looks right / Change something / Add channels. Apply changes with `get_stage` + `update_stage` and show the table again until it's right.
 
 ### 10. Finish
-Reply with the editor link and the printable rider link, plus "Assumed:" with at most 5 bullets naming only the defaults you used (leave it out if none). Card: "Anything else?": Done / Make a festival version (a new stage, compact, with in-ears) / Change something.
+Reply with the editor link and the printable rider link, each on its own line, plus "Assumed:" with at most 5 bullets naming only the defaults you used (leave it out if none). Card: "Anything else?": Done / Make a festival version (a new stage, compact, with in-ears) / Change something.
 
 ## Defaults
 
