@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "stager": {
+      "type": "http",
+      "url": "https://stager-editor.web.app/mcp"
+    }
+  }
+}

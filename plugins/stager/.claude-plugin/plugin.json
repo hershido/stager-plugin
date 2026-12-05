@@ -1,0 +1,10 @@
+{
+  "name": "stager",
+  "version": "1.0.0",
+  "description": "Build Stager stage plots from Claude Code: a quick flow that builds right away, and a questionnaire that plans the stage with you first.",
+  "author": { "name": "hershido" },
+  "homepage": "https://stager-editor.web.app",
+  "repository": "https://github.com/hershido/stager-plugin",
+  "license": "MIT",
+  "keywords": ["stage plot", "live sound", "rider", "mcp"]
+}

@@ -1,0 +1,12 @@
+{
+  "name": "stager-plugin",
+  "description": "Stager: build live-event stage plots with Claude.",
+  "owner": { "name": "hershido" },
+  "plugins": [
+    {
+      "name": "stager",
+      "source": "./plugins/stager",
+      "description": "Connects Claude Code to your Stager account and adds /stager:quick-stage and /stager:stage-questionnaire."
+    }
+  ]
+}
