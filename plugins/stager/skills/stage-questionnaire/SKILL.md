@@ -10,7 +10,7 @@ What they've said so far (may be empty; don't ask what it already answers):
 
 $ARGUMENTS
 
-Use the Stager MCP tools: the `stager` server from this plugin, or a connected "Stager" connector. Call `get_stage_authoring_guide` once first. It has the stage JSON format, the layout rules and the item catalog; follow it for everything about the stage itself.
+Use the Stager MCP tools: the `stager` server from this plugin, or a connected "Stager" connector. Call `get_stage_authoring_guide` once first, with `plugin_version` set to "1.3.0" (this plugin's version). If its answer starts with an update notice, tell the person in one line first, then carry on. It has the stage JSON format, the layout rules and the item catalog; follow it for everything about the stage itself.
 
 If the Stager tools are missing or ask for sign-in, tell the person to run `/mcp`, choose the Stager server and sign in to their Stager account, then run this command again.
 
@@ -70,6 +70,8 @@ Open the editor; it updates as we go.
 Don't show the JSON.
 
 From here on, after each card: call `get_stage` first (the person may have moved things in the editor), apply the answers to that JSON, and save it with one `update_stage`. If a tool refuses the stage, fix what it names and try again. If it reports overlaps or warnings that matter, fix them in the same update.
+
+Everyone who sings gets a mic on the plot: a "with mic" picture of their player, or a separate mic stand in front of them when their player has none (the guide has the details). Keep the performers clear of the stage edges, as the guide says.
 
 Whenever people or gear move, also update the position of **every** input channel to where its source now stands (for example kick, snare and overheads all follow the drums to the back right), not only the channels you were asked about.
 

@@ -42,3 +42,11 @@ duo", without a command.
 
 In claude.ai, go to Settings → Connectors → Add custom connector and enter
 `https://stager-editor.web.app/mcp`.
+
+## Releasing a new version
+
+Raise `version` in `plugins/stager/.claude-plugin/plugin.json`, and the
+`plugin_version` each skill sends in `plugins/stager/skills/*/SKILL.md` to the
+same number. `node scripts/check-version.mjs` checks they match (it also runs on
+every push). Once it's on `main`, people on an older version are told about the
+update when they start a flow.
