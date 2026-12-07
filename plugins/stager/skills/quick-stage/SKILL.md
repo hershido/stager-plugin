@@ -10,7 +10,7 @@ $ARGUMENTS
 
 If the description above is empty, ask for one line about the band and the stage, then continue.
 
-Use the Stager MCP tools: the `stager` server from this plugin, or a connected "Stager" connector. Call `get_stage_authoring_guide` once first, with `plugin_version` set to "1.3.2" (this plugin's version). If its answer starts with an update notice, do what the notice says first (it asks the person with a card whether to update), then carry on. It has the stage JSON format, the layout rules and the item catalog; follow it for everything about the stage itself.
+Use the Stager MCP tools: the `stager` server from this plugin, or a connected "Stager" connector. Call `get_stage_authoring_guide` once first, with `plugin_version` set to "1.4.0" (this plugin's version). If its answer starts with an update notice, do what the notice says first (it asks the person with a card whether to update), then carry on. It has the stage JSON format, the layout rules and the item catalog; follow it for everything about the stage itself.
 
 If the Stager tools are missing or ask for sign-in, tell the person to run `/mcp`, choose the Stager server and sign in to their Stager account, then run this command again.
 
